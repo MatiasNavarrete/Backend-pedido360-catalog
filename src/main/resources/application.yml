@@ -12,9 +12,20 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
 
 app:
   mensajeria:
     cola-pedidos: "cola-pedidos"
+  kafka:
+    topicos:
+      catalogo: ${APP_KAFKA_TOPICO_CATALOGO:catalogo-eventos}
+
 server:
   port: 8082
