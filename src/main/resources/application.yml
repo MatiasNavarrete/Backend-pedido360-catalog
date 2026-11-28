@@ -13,19 +13,19 @@ spring:
       ddl-auto: update
     show-sql: true
   kafka:
-    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-      properties:
-        spring.json.add.type.headers: false
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092,localhost:9093}
 
 app:
   mensajeria:
     cola-pedidos: "cola-pedidos"
   kafka:
+    consumer:
+      group-id: catalog-pedidos-group
+      concurrencia: 3
     topicos:
+      pedidos: ${APP_KAFKA_TOPICO_PEDIDOS:pedidos-eventos}
       catalogo: ${APP_KAFKA_TOPICO_CATALOGO:catalogo-eventos}
+      dlt: ${APP_KAFKA_TOPICO_DLT:pedidos360-dlt}
 
 server:
   port: 8082
